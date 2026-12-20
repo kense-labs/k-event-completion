@@ -1,6 +1,6 @@
 # k-event-completion
 
-K1089 · 异步完成队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1089 · 异步完成队列 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 异步完成队列，按 FIFO 弹出完成事件并校验任务令牌代次，自动丢弃已撤销任务的过期完成项。
 
@@ -11,7 +11,7 @@ K1089 · 异步完成队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_completion;`：
 
 ```sh
-k add kense-labs/k-event-completion --version "^0.1.0"
+k add kense-labs/k-event-completion --version "^0.1.1"
 k lock
 k audit
 ```
