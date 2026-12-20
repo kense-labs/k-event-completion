@@ -1,7 +1,7 @@
 namespace event_completion;
 
 import std;
-import .internal.core;
+import .internal.event_completion_core;
 
 struct CompletionQueue {
     cap:     i64    = 4,
@@ -28,7 +28,7 @@ fn push_completion(q: CompletionQueue&, tok: i64, is_revoked: bool) -> bool {
     if tok <= 0 || q.len >= q.cap { return false; }
     q.tokens[q.tail] = tok;
     q.revoked[q.tail] = if is_revoked { 1 } else { 0 };
-    q.tail = core::wrap_next(q.tail, q.cap);
+    q.tail = event_completion_core::wrap_next(q.tail, q.cap);
     q.len += 1;
     return true;
 }
@@ -37,7 +37,7 @@ fn pop_completion(q: CompletionQueue&) -> CompletionItem {
     var skipped: i64 = 0;
     while q.len > 0 {
         let idx = q.head;
-        q.head = core::wrap_next(q.head, q.cap);
+        q.head = event_completion_core::wrap_next(q.head, q.cap);
         q.len -= 1;
         if q.revoked[idx] == 0 {
             return CompletionItem { ok: true, rc: 0, token: q.tokens[idx], skipped_stale: skipped };

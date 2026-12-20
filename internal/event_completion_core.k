@@ -1,4 +1,4 @@
-namespace core;
+namespace event_completion_core;
 
 import std;
 
