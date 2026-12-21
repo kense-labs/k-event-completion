@@ -19,28 +19,28 @@ struct CompletionItem {
     skipped_stale: i64  = 0,
 }
 
-fn completion_diagnostic(rc: i64) -> const u8[:] {
+inline fn completion_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "no live completion available";
 }
 
-fn push_completion(q: CompletionQueue&, tok: i64, is_revoked: bool) -> bool {
+inline fn push_completion(q: CompletionQueue&, tok: i64, is_revoked: bool) -> bool {
     if tok <= 0 || q.len >= q.cap { return false; }
-    q.tokens[q.tail] = tok;
-    q.revoked[q.tail] = if is_revoked { 1 } else { 0 };
+    q.tokens[(q.tail) & 7] = tok;
+    q.revoked[(q.tail) & 7] = if is_revoked { 1 } else { 0 };
     q.tail = event_completion_core::wrap_next(q.tail, q.cap);
     q.len += 1;
     return true;
 }
 
-fn pop_completion(q: CompletionQueue&) -> CompletionItem {
+inline fn pop_completion(q: CompletionQueue&) -> CompletionItem {
     var skipped: i64 = 0;
     while q.len > 0 {
         let idx = q.head;
         q.head = event_completion_core::wrap_next(q.head, q.cap);
         q.len -= 1;
         if q.revoked[idx] == 0 {
-            return CompletionItem { ok: true, rc: 0, token: q.tokens[idx], skipped_stale: skipped };
+            return CompletionItem { ok: true, rc: 0, token: q.tokens[(idx) & 7], skipped_stale: skipped };
         }
         skipped += 1;
     }
